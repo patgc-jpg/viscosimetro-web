@@ -1,0 +1,15 @@
+[hidden] { display: none !important; }
+
+body { font-family: system-ui, sans-serif; margin: 16px; }
+
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+#aviso { color: #c00; font-weight: bold; }
+
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; }
+dd { margin: 0; font-weight: bold; }
+
+button { margin: 4px; padding: 8px 12px; }
+button:disabled { opacity: 0.4; }
+
+#log { font-family: monospace; list-style: none; padding: 0; max-height: 200px; overflow-y: auto; }

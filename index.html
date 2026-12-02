@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viscosímetro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <section id="login">
+    <h1>Viscosímetro</h1>
+    <form id="login-form">
+      <label>Usuario <input id="user" autocomplete="username" required></label>
+      <label>Contraseña <input id="pass" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Entrar</button>
+    </form>
+    <p id="login-msg"></p>
+  </section>
+
+  <section id="panel" hidden>
+    <header>
+      <span>Broker: <b id="conn">—</b></span>
+      <span>ESP: <b id="esp">—</b></span>
+      <span>Control web: <b id="control">—</b></span>
+      <span>Modo: <b id="mode">—</b></span>
+      <span>PLC: <b id="plc">—</b></span>
+      <button id="logout" type="button">Salir</button>
+    </header>
+
+    <p id="aviso"></p>
+
+    <h2>Estado</h2>
+    <dl>
+      <dt>Estado manual</dt>     <dd id="t-manual">—</dd>
+      <dt>Estado automático</dt> <dd id="t-estado">—</dd>
+      <dt>RPM</dt>               <dd id="t-rpm">—</dd>
+      <dt>Viscosidad</dt>        <dd id="t-visc">—</dd>
+      <dt>Temperatura</dt>       <dd id="t-temp">—</dd>
+      <dt>Agua total</dt>        <dd id="t-agua">—</dd>
+      <dt>Intentos</dt>          <dd id="t-intentos">—</dd>
+      <dt>Aire calibrado</dt>    <dd id="t-aire">—</dd>
+      <dt>Posición del vaso</dt> <dd id="t-pos">—</dd>
+      <dt>Color</dt>             <dd id="t-color">—</dd>
+      <dt>Destino</dt>           <dd id="t-target">—</dd>
+      <dt>Salida</dt>            <dd id="t-output">—</dd>
+    </dl>
+
+    <h2>Modo</h2>
+    <button type="button" data-cmd="MAN"  data-need="auto">Pasar a manual</button>
+    <button type="button" data-cmd="AUTO" data-need="idle">Pasar a automático</button>
+
+    <h2>Control manual</h2>
+    <button type="button" data-cmd="U" data-need="idle">Subir</button>
+    <button type="button" data-cmd="D" data-need="idle">Bajar</button>
+    <button type="button" data-cmd="C" data-need="idle">Leer color</button>
+    <button type="button" data-cmd="T" data-need="idle">Temperatura</button>
+    <button type="button" data-cmd="P" data-need="idle">Bomba</button>
+    <button type="button" data-cmd="W" data-need="idle">Lavar</button>
+    <button type="button" data-cmd="S" data-need="idle">Medir muestra</button>
+    <button type="button" data-cmd="F" data-need="idle">Secar</button>
+    <button type="button" data-cmd="O" data-need="idle">Apagar motor</button>
+    <button type="button" data-cmd="X" data-need="idle">Apagar ventilador</button>
+    <button type="button" data-cmd="B" data-need="idle">Buzzer</button>
+    <button type="button" data-cmd="R" data-need="idle">Reset manual</button>
+
+    <h2>Paro</h2>
+    <button type="button" data-cmd="STOP" data-need="any">STOP</button>
+    <button type="button" data-cmd="E"    data-need="manual">EMERGENCIA</button>
+
+    <h2>Respuestas</h2>
+    <ul id="log"></ul>
+  </section>
+
+</body>
+</html>
