@@ -57,9 +57,9 @@ function startButton(btn,key) {
       return;
     }
     client.publish(TOPIC.cmd, btn.dataset.cmd, {qos: 0});
-    agregarLog("> " + btn.dataset.cmd);
+    if (!sendStep.logged) { agregarLog("> " + btn.dataset.cmd + " (held)"); sendStep.logged = true; }
   }
-  renewTimer = setInterval(sendStep, 250);
+  renewTimer = setInterval(sendStep, 100);   // same rate as LabVIEW: the ESP stops 300 ms after the last letter
   sendStep();
   actualizar();
 }

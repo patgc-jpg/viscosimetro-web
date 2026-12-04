@@ -37,7 +37,11 @@ Todo se puede cambiar (HTML, `style.css`, textos, orden) **excepto** lo que usa 
 | Tema | Dirección | Contenido |
 |---|---|---|
 | `visco/cmd` | página → ESP | Comandos (`MAN`, `AUTO`, `STOP`, letras del modo manual) y `PING` cada 2 s |
-| `visco/tel` | ESP → página | Trama `D,estado,rpm,visc,temp,agua,intentos,aire,pos,color,target,salida,plc,modo,estado_manual` cada 1 s |
+| `visco/tel` | ESP → página | Trama `D,estado,rpm,visc,temp,agua,intentos,aire,pos,color,target,salida,plc,modo,estado_manual,integral` cada 1 s |
 | `visco/resp` | ESP → página | Respuesta a cada comando (`OK ...` / `ERR ...`) |
 | `visco/estado` | ESP → página | `online` / `offline` |
 | `visco/control` | ESP → página | `ON` / `OFF` (si LabVIEW habilitó el control web) |
+
+## Botones mantenidos
+
+Los botones con `data-hold` (Raise, Lower, Wash, Measure, Fan, Pump) mandan su letra cada 100 ms mientras se mantienen presionados, igual que LabVIEW. El ESP mantiene la acción mientras siguen llegando letras y la apaga 300 ms después de la última. Los botones de **Cart** (0 Base, 1 Measure, 2 Clean, 3 High, 4 Low, 5 Waste) mueven el carrito y solo funcionan en manual, con el NEMA en home.
